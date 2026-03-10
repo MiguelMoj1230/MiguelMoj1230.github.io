@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miguel Mojica | Consultoría & Servicios Profesionales</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#002366',
+                            gold: '#D4AF37',
+                            black: '#1A1A1A',
+                            light: '#FAFAFA',
+                            gray: '#F3F4F6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .service-card { transition: all 0.3s ease; border: 1px solid rgba(0,0,0,0.05); }
+        .service-card:hover { transform: translateY(-5px); border-color: #D4AF37; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .nav-link { position: relative; cursor: pointer; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #D4AF37; transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .active-section { display: block !important; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .project-img { aspect-ratio: 16/9; background-color: #e5e7eb; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 2px; position: relative; }
+        .project-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .project-img:hover img { transform: scale(1.05); }
+        .social-icon { transition: all 0.3s ease; }
+        .social-icon:hover { color: #D4AF37; transform: translateY(-3px); }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-black font-sans antialiased">
+
+    <!-- Header / Navegación -->
+    <nav class="fixed w-full z-50 bg-brand-light/95 backdrop-blur-md border-b border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="showSection('home')">
+                    <div class="w-10 h-10 rounded-full bg-brand-blue flex items-center justify-center text-brand-gold font-serif text-xl font-bold border-2 border-brand-gold">M</div>
+                    <span class="font-serif font-bold text-2xl text-brand-blue tracking-tight">MIGUEL MOJICA</span>
+                </div>
+                <div class="hidden md:flex space-x-8 uppercase text-xs tracking-widest font-bold">
+                    <button onclick="showSection('home')" class="nav-link text-brand-black hover:text-brand-blue">Inicio</button>
+                    <div class="relative group">
+                        <button class="nav-link text-brand-black hover:text-brand-blue">Servicios</button>
+                        <div class="absolute hidden group-hover:block bg-white shadow-xl mt-2 w-56 border-t-2 border-brand-gold py-2">
+                            <button onclick="showSection('comex')" class="block w-full text-left px-4 py-2 hover:bg-brand-gray text-[10px] tracking-widest uppercase">Comercio Exterior</button>
+                            <button onclick="showSection('media')" class="block w-full text-left px-4 py-2 hover:bg-brand-gray text-[10px] tracking-widest uppercase">Producción Audiovisual</button>
+                            <button onclick="showSection('academy')" class="block w-full text-left px-4 py-2 hover:bg-brand-gray text-[10px] tracking-widest uppercase">Mentoría Académica</button>
+                        </div>
+                    </div>
+                    <button onclick="showSection('pqrs')" class="nav-link text-brand-black hover:text-brand-blue">PQRS</button>
+                </div>
+                <div class="flex gap-2">
+                    <a href="https://wa.me/tunúmero" target="_blank" class="bg-brand-blue text-white px-5 py-2 font-bold text-[10px] uppercase tracking-widest hover:bg-brand-gold hover:text-brand-black transition-all">
+                        <i class="fab fa-whatsapp mr-2"></i>Contacto
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div id="main-content" class="pt-20">
+        
+        <!-- SECCIÓN: INICIO (HOME) -->
+        <section id="home" class="active-section hidden">
+            <!-- Hero -->
+            <div class="relative bg-brand-blue text-white py-24 lg:py-32 border-b-8 border-brand-gold overflow-hidden">
+                <div class="absolute right-0 top-0 w-1/3 h-full bg-brand-gold/5 skew-x-12 transform translate-x-20"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-2/3 space-y-8">
+                        <h1 class="text-5xl lg:text-7xl font-serif font-bold leading-none">Resultados <span class="text-brand-gold italic">Reales</span> para el Mundo Global.</h1>
+                        <p class="text-xl text-gray-300 max-w-xl font-light leading-relaxed border-l-2 border-brand-gold pl-6">Estratega en Comercio Exterior, Creador Audiovisual y Mentor Académico. Ayudo a empresas y estudiantes a alcanzar su máximo potencial.</p>
+                        <div class="flex gap-4">
+                            <button onclick="showSection('comex')" class="bg-brand-gold text-brand-black px-10 py-4 font-bold uppercase text-xs tracking-widest hover:bg-white transition-all shadow-xl">Ver Servicios</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sobre Mí -->
+            <div class="py-24 bg-white">
+                <div class="max-w-4xl mx-auto px-4 text-center space-y-8">
+                    <span class="text-brand-gold font-bold uppercase tracking-[0.3em] text-[10px]">Sobre Miguel Mojica</span>
+                    <h2 class="text-4xl font-serif font-bold text-brand-blue">Profesionalismo Multidisciplinario</h2>
+                    <p class="text-lg text-gray-600 leading-relaxed font-light">Soy un profesional que fusiona el rigor analítico del **Comercio Exterior** con la sensibilidad estética de la **Producción Audiovisual** y la claridad pedagógica de las **Ciencias Exactas**.</p>
+                </div>
+            </div>
+
+            <!-- Servicios Overview -->
+            <div class="py-24 bg-brand-gray/50">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div onclick="showSection('comex')" class="service-card cursor-pointer bg-white p-12 border-t-4 border-brand-blue">
+                            <i class="fas fa-globe-americas text-4xl text-brand-blue mb-6"></i>
+                            <h3 class="text-xl font-serif font-bold mb-4">Comercio Exterior</h3>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-8">Logística & Aduanas</p>
+                            <span class="text-brand-gold font-bold text-[10px] uppercase border-b-2 border-brand-gold pb-1">Ver Detalles</span>
+                        </div>
+                        <div onclick="showSection('media')" class="service-card cursor-pointer bg-white p-12 border-t-4 border-brand-gold">
+                            <i class="fas fa-camera-retro text-4xl text-brand-blue mb-6"></i>
+                            <h3 class="text-xl font-serif font-bold mb-4">Producción Audiovisual</h3>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-8">Edición & Fotografía</p>
+                            <span class="text-brand-gold font-bold text-[10px] uppercase border-b-2 border-brand-gold pb-1">Ver Detalles</span>
+                        </div>
+                        <div onclick="showSection('academy')" class="service-card cursor-pointer bg-white p-12 border-t-4 border-brand-black">
+                            <i class="fas fa-user-graduate text-4xl text-brand-blue mb-6"></i>
+                            <h3 class="text-xl font-serif font-bold mb-4">Mentoría Académica</h3>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-8">Inglés & Ciencias</p>
+                            <span class="text-brand-gold font-bold text-[10px] uppercase border-b-2 border-brand-gold pb-1">Ver Detalles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: COMERCIO EXTERIOR -->
+        <section id="comex" class="hidden">
+            <div class="bg-brand-blue text-white py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <button onclick="showSection('home')" class="text-brand-gold font-bold mb-6 flex items-center gap-2 hover:text-white uppercase text-[10px] tracking-widest">← Inicio</button>
+                    <h2 class="text-5xl font-serif font-bold">Comercio Exterior</h2>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 py-16">
+                <div class="grid md:grid-cols-2 gap-12 mb-16">
+                    <div class="space-y-6">
+                        <h3 class="text-3xl font-serif font-bold text-brand-blue">Estrategia Global</h3>
+                        <p class="text-gray-600">Gestión de importaciones y exportaciones con cumplimiento legal y eficiencia logística.</p>
+                        <a href="https://wa.me/tunúmero" class="inline-block bg-brand-blue text-white px-8 py-3 font-bold uppercase text-[10px] tracking-widest">Consultar ahora</a>
+                    </div>
+                    <!-- Proyectos -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="project-img"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=400"></div>
+                        <div class="project-img"><img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=400"></div>
+                    </div>
+                </div>
+                <!-- Reviews -->
+                <div class="border-t pt-16">
+                    <h4 class="text-center font-serif text-2xl mb-10">Reviews</h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 shadow-sm italic text-gray-600 border-l-4 border-brand-gold">"Eficiencia y claridad en cada paso del proceso logístico." - Carlos R.</div>
+                        <div class="bg-white p-6 shadow-sm italic text-gray-600 border-l-4 border-brand-gold">"Excelente asesoría cambiaria, muy profesional." - Marta G.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PRODUCCIÓN AUDIOVISUAL -->
+        <section id="media" class="hidden">
+            <div class="bg-brand-gold text-brand-black py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <button onclick="showSection('home')" class="text-brand-blue font-bold mb-6 flex items-center gap-2 hover:text-white uppercase text-[10px] tracking-widest">← Inicio</button>
+                    <h2 class="text-5xl font-serif font-bold">Producción Audiovisual</h2>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 py-16">
+                <div class="grid md:grid-cols-2 gap-12 mb-16">
+                    <div class="space-y-6">
+                        <h3 class="text-3xl font-serif font-bold text-brand-blue">Contenido de Impacto</h3>
+                        <p class="text-gray-600">Edición de video y fotografía profesional adaptada a las tendencias actuales de redes sociales.</p>
+                        <a href="https://wa.me/tunúmero" class="inline-block bg-brand-black text-white px-8 py-3 font-bold uppercase text-[10px] tracking-widest">Cotizar Proyecto</a>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="project-img"><img src="https://images.unsplash.com/photo-1551269901-5c5e14c25df7?auto=format&fit=crop&q=80&w=400"></div>
+                        <div class="project-img"><img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?auto=format&fit=crop&q=80&w=400"></div>
+                        <div class="project-img"><img src="https://images.unsplash.com/photo-1536243298747-ea8874136d64?auto=format&fit=crop&q=80&w=400"></div>
+                    </div>
+                </div>
+                <div class="border-t pt-16 text-center">
+                    <h4 class="font-serif text-2xl mb-10">Opiniones</h4>
+                    <p class="italic text-gray-500">"Logró captar exactamente la estética que buscábamos." - Sara V.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: MENTORÍA ACADÉMICA -->
+        <section id="academy" class="hidden">
+            <div class="bg-brand-black text-white py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <button onclick="showSection('home')" class="text-brand-gold font-bold mb-6 flex items-center gap-2 hover:text-white uppercase text-[10px] tracking-widest">← Inicio</button>
+                    <h2 class="text-5xl font-serif font-bold">Mentoría Académica</h2>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 py-16 text-center">
+                <h3 class="text-3xl font-serif mb-8 text-brand-blue">Educación de Alto Nivel</h3>
+                <div class="grid md:grid-cols-2 gap-8 mb-16">
+                    <div class="p-8 border border-brand-gold">
+                        <h4 class="font-bold mb-4">Proyectos</h4>
+                        <div class="project-img mb-4"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=400"></div>
+                    </div>
+                    <div class="p-8 border border-brand-gold flex flex-col justify-center">
+                        <h4 class="font-bold mb-4 italic">Testimonio</h4>
+                        <p class="text-sm">"Pasar cálculo fue posible gracias a su paciencia." - Andrés P.</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/tunúmero" class="bg-brand-gold px-12 py-4 font-bold uppercase text-xs tracking-widest">Agendar Clase</a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PQRS -->
+        <section id="pqrs" class="hidden py-24 bg-brand-gray/20">
+            <div class="max-w-2xl mx-auto bg-white p-12 shadow-xl border-t-4 border-brand-blue">
+                <h2 class="text-3xl font-serif text-center mb-8">Canal PQRS</h2>
+                <form class="space-y-4">
+                    <input type="text" placeholder="Nombre" class="w-full border-b py-2 outline-none focus:border-brand-gold">
+                    <input type="email" placeholder="Email" class="w-full border-b py-2 outline-none focus:border-brand-gold">
+                    <textarea placeholder="Mensaje" rows="4" class="w-full border-b py-2 outline-none focus:border-brand-gold"></textarea>
+                    <button class="w-full bg-brand-blue text-white py-4 uppercase font-bold text-xs tracking-widest">Enviar</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-black text-white py-20 border-t border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="mb-10">
+                <div class="w-16 h-16 rounded-full bg-brand-blue flex items-center justify-center text-brand-gold font-serif text-3xl font-bold border-2 border-brand-gold mx-auto mb-4">M</div>
+                <h3 class="font-serif font-bold text-xl tracking-widest">MIGUEL MOJICA</h3>
+                <p class="text-[10px] uppercase tracking-[0.5em] text-gray-500 mt-2">Consultoría & Creatividad</p>
+            </div>
+            
+            <!-- Iconos de Redes Sociales -->
+            <div class="flex justify-center gap-8 mb-12">
+                <a href="https://linkedin.com/in/tu-perfil" target="_blank" class="social-icon text-2xl">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://instagram.com/tu-perfil" target="_blank" class="social-icon text-2xl">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://tiktok.com/@tu-perfil" target="_blank" class="social-icon text-2xl">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="mailto:contacto@tuemail.com" class="social-icon text-2xl">
+                    <i class="far fa-envelope"></i>
+                </a>
+            </div>
+            
+            <p class="text-[9px] uppercase tracking-[0.4em] text-gray-600">© 2026 Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = ['home', 'comex', 'media', 'academy', 'pqrs'];
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.remove('active-section');
+                    el.classList.add('hidden');
+                }
+            });
+            const active = document.getElementById(sectionId);
+            if (active) {
+                active.classList.add('active-section');
+                active.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
